@@ -15,6 +15,11 @@ TARGET_EXCLUDES_PRO_AUDIO := true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
+# The tablet ships its RMNET modules under /vendor/lib/modules.
+# Select the tablet init file before the inherited vendor copy.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/netmgrd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/netmgrd.rc
+
 # call the common setup
 $(call inherit-product, device/samsung/sm7325-common/common.mk)
 
