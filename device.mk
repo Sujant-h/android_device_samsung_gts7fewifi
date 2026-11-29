@@ -81,6 +81,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
     lineage.updater.uri=https://raw.githubusercontent.com/Sujant-h/gts7fewifi-releases/main/{device}-$(GTS7FEWIFI_UPDATER_VARIANT).json
 
 # Init files
+# Load WLAN through the shared early-init module loader.
+$(call soong_config_set_bool,sm7325_init,skip_late_wlan_modprobe,true)
+
 PRODUCT_PACKAGES += \
     init.gts7fewifi.rc \
     wifi_firmware.rc
