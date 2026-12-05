@@ -2,3 +2,14 @@
 allow hal_power_default proc_sched:file rw_file_perms;
 allow hal_power_default vendor_sysfs_msm_perf:dir search;
 allow hal_power_default vendor_sysfs_msm_perf:file rw_file_perms;
+
+# ADPF hint sessions: pixel-libperfmgr sets uclamp on the session threads with
+# sched_setattr(). Same rules as hardware/google/pixel-sepolicy/power-libperfmgr
+# (without the Pixel-only stats, thermal and PPS parts).
+# App processes carry MLS categories (e.g. s0:c512,c768); setsched on them
+# needs an MLS-trusted subject, as in pixel-sepolicy.
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default surfaceflinger:process setsched;
+allow hal_power_default system_server:process setsched;
