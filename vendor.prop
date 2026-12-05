@@ -15,3 +15,8 @@ ro.bootanim.set_orientation_logical_0=ORIENTATION_90
 persist.vendor.radio.atfwd.start=false
 ro.radio.noril=yes
 ro.carrier=wifi-only
+
+# ADPF: let HWUI and SurfaceFlinger open hint sessions with the power HAL
+# (configs/power/powerhint.json AdpfConfig). Both default to off.
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
