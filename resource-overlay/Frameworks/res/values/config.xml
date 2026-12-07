@@ -140,4 +140,10 @@
          tapping the letterbox area; the education hint explains it once. AOSP default is off. -->
     <bool name="config_letterboxIsHorizontalReachabilityEnabled">true</bool>
     <bool name="config_letterboxIsEducationEnabled">true</bool>
+
+    <!-- Settings > Apps > App > Aspect ratio: per-app choice of app default, full screen,
+         half screen, 16:9, 4:3 or 3:2 for apps that still letterbox on a large screen.
+         Enabled on Pixel Tablet, AOSP default is off. -->
+    <bool name="config_appCompatUserAppAspectRatioSettingsIsEnabled">true</bool>
+    <bool name="config_appCompatUserAppAspectRatioFullscreenIsEnabled">true</bool>
 </resources>
