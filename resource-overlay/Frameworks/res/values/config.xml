@@ -135,4 +135,9 @@
          own overlay; microG provides the same component name. Without it, remote entries are
          dropped and WebAuthn with a USB security key hangs. Ignored if the service is missing. -->
     <string name="config_defaultCredentialManagerHybridService" translatable="false">com.google.android.gms/.auth.api.credentials.credman.service.RemoteService</string>
+
+    <!-- Letterboxed apps (fixed portrait in landscape) can be moved left or right by double
+         tapping the letterbox area; the education hint explains it once. AOSP default is off. -->
+    <bool name="config_letterboxIsHorizontalReachabilityEnabled">true</bool>
+    <bool name="config_letterboxIsEducationEnabled">true</bool>
 </resources>
